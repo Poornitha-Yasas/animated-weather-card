@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Weather Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-theme="light">
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="cloud-fluff" x="-30%" y="-50%" width="160%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="1.4" />
+    </filter>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </symbol>
+    <symbol id="i-cloud-sun" viewBox="0 0 24 24">
+      <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.65a4 4 0 0 0-5.93-4.13" />
+      <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </symbol>
+    <symbol id="i-cloud-moon" viewBox="0 0 24 24">
+      <path d="M10.19 8.5A6 6 0 0 1 16 4a1 1 0 0 0 6 6 6 6 0 0 1-3 5.2" />
+      <path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z" />
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+    </symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24">
+      <path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 14v6M8 14v6M12 16v6" />
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24">
+      <path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01" />
+    </symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24">
+      <path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97M13 12l-3 5h4l-3 5" />
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+      <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24">
+      <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2" />
+    </symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24">
+      <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+  </svg>
+
+  <!-- Subtle top control bar -->
+  <header class="top-bar">
+    <div class="toolbar">
+      <!-- Always-visible Light / Dark mode switcher -->
+      <div class="pill-switch theme-switch" role="group" aria-label="Appearance mode">
+        <button type="button" class="is-active" data-view="light" aria-pressed="true">
+          <svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg>
+          <span>Light</span>
+        </button>
+        <button type="button" data-view="dark" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-moon" /></svg>
+          <span>Dark</span>
+        </button>
+      </div>
+
+      <!-- °C / °F global unit toggle -->
+      <div class="pill-switch unit-switch" role="group" aria-label="Temperature unit">
+        <button type="button" class="is-active" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single centered card -->
+  <div class="stage">
+    <div class="widget" id="weatherWidget" data-theme="light"></div>
+  </div>
+
+  <!-- Card markup, cloned into each widget by script.js -->
+  <template id="card-template">
+    <main class="card">
+      <!-- Sky scene -->
+      <div class="sunlight"></div>
+      <div class="mist-layer"></div>
+      <div class="stars" data-el="stars"><span class="shooting"></span></div>
+      <div class="sun"><span class="rays"></span></div>
+      <div class="flare"><i></i><i></i><i></i><i></i></div>
+      <div class="cloud c2"><div class="puffs"><b></b><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cloud c3"><div class="puffs"><b></b><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cloud c1"><div class="puffs"><b></b><i></i><i></i><i></i><i></i><i></i></div></div>
+      <canvas class="fx" data-el="fx"></canvas>
+      <div class="flash" data-el="flash"></div>
+
+      <!-- Header -->
+      <header class="top">
+        <div class="place">
+          <svg class="ico"><use href="#i-pin" /></svg>
+          <span data-el="city"></span>
+        </div>
+        <span class="badge-mode" data-el="modeLabel"></span>
+      </header>
+
+      <!-- Current weather -->
+      <section class="now">
+        <h1 class="temp"><span data-el="temp"></span><sup>°</sup></h1>
+        <p class="cond" data-el="cond"></p>
+        <div class="meta-line">
+          <p class="hl" data-el="hl"></p>
+          <span class="dot-sep">·</span>
+          <span class="date" data-el="date"></span>
+        </div>
+      </section>
+
+      <!-- Glass panel -->
+      <section class="panel" data-el="panel">
+        <div class="stats">
+          <div class="stat">
+            <span class="label"><svg class="ico"><use href="#i-drop" /></svg>Humidity</span>
+            <b data-el="hum"></b>
+          </div>
+          <div class="stat">
+            <span class="label"><svg class="ico"><use href="#i-wind" /></svg>Wind</span>
+            <b data-el="wind"></b>
+          </div>
+          <div class="stat">
+            <span class="label"><svg class="ico"><use href="#i-thermo" /></svg>Feels like</span>
+            <b data-el="feels"></b>
+          </div>
+        </div>
+
+        <div class="micro-row">
+          <span class="micro-pill">UV <b data-el="uv"></b></span>
+          <span class="micro-pill">Vis <b data-el="vis"></b></span>
+          <span class="micro-pill"><b data-el="press"></b></span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="hours" data-el="hours"></div>
+
+        <nav class="seg" data-el="seg" aria-label="Weather condition">
+          <span class="indicator"></span>
+          <button type="button" class="active" data-weather="sunny"><svg class="ico"><use href="#i-sun" /></svg>Sunny</button>
+          <button type="button" data-weather="cloudy"><svg class="ico"><use href="#i-cloud" /></svg>Cloudy</button>
+          <button type="button" data-weather="rainy"><svg class="ico"><use href="#i-rain" /></svg>Rain</button>
+          <button type="button" data-weather="snowy"><svg class="ico"><use href="#i-snow" /></svg>Snow</button>
+          <button type="button" data-weather="stormy"><svg class="ico"><use href="#i-storm" /></svg>Storm</button>
+        </nav>
+      </section>
+    </main>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
