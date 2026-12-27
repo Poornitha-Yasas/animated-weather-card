@@ -486,12 +486,14 @@ function createWidget(widget) {
 createWidget(document.getElementById('weatherWidget'));
 
 /* ---------- Global °C / °F toggle ---------- */
+const unitSwitch = document.querySelector('.unit-switch');
 const unitButtons = document.querySelectorAll('.unit-switch button');
-unitButtons.forEach((btn) => {
+unitButtons.forEach((btn, index) => {
   btn.addEventListener('click', () => {
     const next = btn.dataset.unit;
     if (next === currentUnit) return;
     currentUnit = next;
+    unitSwitch.style.setProperty('--i', String(index));
     unitButtons.forEach((b) => {
       const active = b.dataset.unit === currentUnit;
       b.classList.toggle('is-active', active);
@@ -502,10 +504,15 @@ unitButtons.forEach((btn) => {
 });
 
 /* ---------- Light / Dark mode toggle ---------- */
+let currentView = 'light';
+const themeSwitch = document.querySelector('.theme-switch');
 const viewButtons = document.querySelectorAll('.theme-switch button');
-viewButtons.forEach((btn) => {
+viewButtons.forEach((btn, index) => {
   btn.addEventListener('click', () => {
     const view = btn.dataset.view;
+    if (view === currentView) return;
+    currentView = view;
+    themeSwitch.style.setProperty('--i', String(index));
     viewButtons.forEach((b) => {
       const active = b.dataset.view === view;
       b.classList.toggle('is-active', active);

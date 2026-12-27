@@ -66,19 +66,23 @@
   <header class="top-bar">
     <div class="toolbar">
       <!-- Always-visible Light / Dark mode switcher -->
-      <div class="pill-switch theme-switch" role="group" aria-label="Appearance mode">
+      <div class="pill-switch theme-switch" role="group" aria-label="Appearance mode" style="--i: 0;">
+        <span class="pill-thumb" aria-hidden="true"></span>
         <button type="button" class="is-active" data-view="light" aria-pressed="true">
-          <svg class="ico" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun" /></svg>
           <span>Light</span>
         </button>
         <button type="button" data-view="dark" aria-pressed="false">
-          <svg class="ico" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon" /></svg>
           <span>Dark</span>
         </button>
       </div>
 
+      <span class="toolbar-sep" aria-hidden="true"></span>
+
       <!-- °C / °F global unit toggle -->
-      <div class="pill-switch unit-switch" role="group" aria-label="Temperature unit">
+      <div class="pill-switch unit-switch" role="group" aria-label="Temperature unit" style="--i: 0;">
+        <span class="pill-thumb" aria-hidden="true"></span>
         <button type="button" class="is-active" data-unit="C" aria-pressed="true">°C</button>
         <button type="button" data-unit="F" aria-pressed="false">°F</button>
       </div>
